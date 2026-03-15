@@ -1,0 +1,82 @@
+<html>
+    <body style="align-items: center;justify-content: center;display: flex;height: 100%;background-color: #F0F0F0;">
+        <div id="continer" style="height: 90%;background-color: #F5F5F5;justify-content: space-between;display: flex;flex-direction: column;align-items: end;">
+            <div style="margin: 0 auto;" id="datatable">
+                <table border="1px solid">
+                    <tr>
+                        <th>Roll no.</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone no.</th>
+                        <th>City</th>
+                        <th>Date of birth</th>
+                    </tr>
+                    
+                      
+                    
+                </table>
+            </div>
+            <div style="margin-top: 0 auto;">
+                <table style="cursor: pointer;align-items: center;">
+                    <tr>
+                        <td id="leftend" style="border: 1px solid black;margin-right: 2px;border-radius: 4px;"><<</td>
+                        <td id="leftone" style="border: 1px solid black;margin-right: 2px;border-radius: 4px;"><</td>
+                        <td id="pageno" style="border: 1px solid black;margin-right: 2px;border-radius: 4px;width: 20px;text-align: center;"><%= pageno %></td>
+                        <td id="rightone" style="border: 1px solid black;margin-right: 2px;border-radius: 4px;">></a></td>
+                        <td id="rightend" style="border: 1px solid black;margin-right: 2px;border-radius: 4px;">>></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <script>
+            let leftend=document.getElementById("leftend");
+            let leftone=document.getElementById("leftone");
+            let pageno=document.getElementById("pageno");
+            let rightone=document.getElementById("rightone");
+            let rightend=document.getElementById("rightend");
+            let page=Number('<%=pageno%>'); 
+            function nextpage(){
+                if(page<10){
+                    page++;
+                    pageno.innerText=page;
+                    window.location = "/?page=" + page;
+                }
+            }
+
+            function previouspage(){
+                if(page>1){
+                    page--;
+                    pageno.innerText=page;
+                    window.location = "/?page=" + page;
+                }
+            }
+            function starting(){
+                page=1;
+                pageno.innerText=page;
+                window.location = "/?page=" + page;
+            }
+
+            function ending(){
+                page=10;
+                pageno.innerText=page;
+                window.location = "/?page=" + page;
+            }
+
+            rightone.addEventListener('click',function(){
+                nextpage();
+            });
+
+            leftone.addEventListener('click',function(){
+                previouspage();
+            });
+
+            leftend.addEventListener('click',function(){
+                starting();
+            })
+
+            rightend.addEventListener('click',function(){
+                ending();
+            })
+        </script>
+    </body>
+</html>
